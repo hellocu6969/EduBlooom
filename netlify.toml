@@ -4,6 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # FIRESTORE_DATABASE_ID is "(default)", Firestore's public default database
+  # name. It appears in source and docs, so secrets scanning would flag it as
+  # a leaked secret and fail the build. The real secrets are still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "FIRESTORE_DATABASE_ID"
 
 # The app picks its page from window.location.pathname, so deep links
 # (e.g. /leaderboard) must fall back to the SPA entry point.
